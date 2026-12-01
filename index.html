@@ -193,8 +193,9 @@ body{
 .hp-credit{position:absolute;right:8px;bottom:7px;z-index:1;font-size:9.5px;letter-spacing:.02em;color:rgba(255,255,255,.72);background:rgba(9,14,24,.55);border-radius:2px;padding:2px 6px;margin:0;line-height:1.4}
 .hp-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .hp-credit a:hover{color:#fff}
-.hp-foot{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.hp-foot{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
 .hp-foot b{display:block;font-family:var(--serif);font-size:26px;color:#fff;line-height:1.1;font-weight:600}
+.hp-foot b.kw{font-family:var(--sans);font-size:17px;letter-spacing:.05em;font-weight:600;line-height:1.4;color:#fff;white-space:nowrap}
 .hp-foot span{display:block;font-size:11px;letter-spacing:.08em;color:#8FA6BA;text-transform:uppercase;margin-top:6px}
 
 /* ---------- section shell ---------- */
@@ -576,6 +577,8 @@ html[lang="en"] .res-card > .en{display:none}
   .hero-facts b{margin-bottom:0}
   .hero-panel{padding:20px}
   .hp-foot b{font-size:22px}
+  .hp-foot{gap:12px}
+  .hp-foot b.kw{font-size:13px;letter-spacing:.02em;white-space:nowrap}
   .person-main{grid-template-columns:1fr}
   .person-photo{flex-direction:column}
   .person-photo img{width:100%;height:auto;aspect-ratio:1/1;min-height:0;object-position:50% 16%}
@@ -742,7 +745,7 @@ h2,h3,.hero h1{letter-spacing:-.02em}
           <figcaption class="hp-credit"><span data-ko="사진" data-en="Photo">사진</span> <a href="https://commons.wikimedia.org/wiki/File:Marine_City,_Busan.jpg" target="_blank" rel="noopener">Brit in Seoul</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
         </figure>
         <div class="hp-foot">
-          <div><b>04</b><span data-ko="연구 트랙" data-en="Research Tracks">연구 트랙</span></div>
+          <div><b class="kw" data-ko="도시 · 자본 · AI" data-en="URBAN · CAPITAL · AI">도시 · 자본 · AI</b><span data-ko="연구영역" data-en="Research areas">연구영역</span></div>
           <div><b>12.01</b><span data-ko="공식 출범" data-en="Launch">공식 출범</span></div>
         </div>
       </aside>
