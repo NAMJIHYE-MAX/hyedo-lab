@@ -927,7 +927,7 @@ h2,h3,.hero h1{letter-spacing:-.02em}
         <div>
           <p class="eyebrow">Projects</p>
           <h2 id="projects-h" data-ko="연구과제" data-en="Projects">연구과제</h2>
-          <p class="sec-lead" data-ko="2027년 연구사업계획에 따라 설계 중인 과제입니다. 아래 4건은 모두 기획 단계이며, 확정된 수행 과제가 아닙니다." data-en="The institute officially launches on 1 December 2026. The projects below are planned for 2027 and are not yet commissioned work.">2027년 연구사업계획에 따라 설계 중인 과제입니다. 아래 4건은 모두 기획 단계이며, 확정된 수행 과제가 아닙니다.</p>
+          <p class="sec-lead" data-ko="2027년 연구사업계획에 따라 설계 중인 과제입니다. 아래 4건은 모두 기획 단계이며, 확정된 수행 과제가 아닙니다." data-en="Projects being designed under the 2027 research programme. All four are at the planning stage and are not yet commissioned work.">2027년 연구사업계획에 따라 설계 중인 과제입니다. 아래 4건은 모두 기획 단계이며, 확정된 수행 과제가 아닙니다.</p>
         </div>
       </div>
 
@@ -974,7 +974,7 @@ h2,h3,.hero h1{letter-spacing:-.02em}
         </article>
       </div>
 
-      <p class="proj-foot" data-ko="※ 과제 수주·협약은 협약 체결 후 이 페이지에 공개합니다. 공동연구·연구용역 제안은 문의 페이지로 접수합니다." data-en="※ Project contracts and agreements are concluded from the official launch on 1 December 2026. Proposals for joint research or commissioned studies are received through the contact page.">※ 과제 수주·협약은 협약 체결 후 이 페이지에 공개합니다. 공동연구·연구용역 제안은 문의 페이지로 접수합니다.</p>
+      <p class="proj-foot" data-ko="※ 과제 수주·협약은 협약 체결 후 이 페이지에 공개합니다. 공동연구·연구용역 제안은 문의 페이지로 접수합니다." data-en="※ Project contracts and agreements are published here once signed. Proposals for joint research or commissioned studies are received through the contact page.">※ 과제 수주·협약은 협약 체결 후 이 페이지에 공개합니다. 공동연구·연구용역 제안은 문의 페이지로 접수합니다.</p>
     </div>
   </section>
 
@@ -1471,6 +1471,8 @@ h2,h3,.hero h1{letter-spacing:-.02em}
     return a;
   }
   function buildPaperControls(){
+    var qEl = document.getElementById('paperQuery');
+    if (qEl) qEl.setAttribute('aria-label', paperLang() === 'en' ? 'Search papers' : '논문 검색');
     var tools = document.getElementById('paperTools');
     var list = document.getElementById('papersList');
     if (!tools || !list) return;
