@@ -193,13 +193,15 @@
       "author": "김동욱 (Dong-Uk Kim, Ph.D.)",
       "affiliation": "연구소장 · 개인 저서 (연구소 설립 이전)",
       "area": "TRACK 04 기업경영 및 사회혁신",
-      "publisher": "",
+      "publisher": "배럴북스",
       "date": "2025",
       "abstract_ko": "소셜 비즈니스의 모델과 사회적 가치 창출 구조를 다룬 연구소장 개인 저서입니다. 연구소 설립 이전 개인 명의의 성과로, 법인 연구성과와 구분해 표기합니다.",
       "abstract_en": "A book by the institute director on social business models and how social value is created. Written under his own name before the institute was established and listed separately from corporate research output.",
       "doi": "",
       "link": "",
-      "pdf": ""
+      "pdf": "",
+      "cover": "/assets/book-social-business-models.jpg",
+      "cover_webp": "/assets/book-social-business-models.webp"
     },
     {
       "id": "ifus-press-2026-launch",

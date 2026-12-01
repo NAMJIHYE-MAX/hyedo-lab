@@ -367,6 +367,14 @@ html[lang="en"] .res-card > .en{display:none}
 .own.personal{color:#5A6068;background:#EEF2F5;border:1px solid #DCE3EA}
 .own.corporate{color:#fff;background:var(--green);border:1px solid var(--green)}
 .pub-item[hidden]{display:none}
+.pub-item.has-cover{display:grid;grid-template-columns:124px minmax(0,1fr);gap:24px;align-items:start;max-width:780px}
+.pub-cover{margin:0;border:1px solid var(--line);background:#fff;padding:5px;box-shadow:0 10px 24px rgba(15,39,68,.07)}
+.pub-cover img{width:100%;height:auto;display:block}
+@media (max-width:620px){
+  .pub-item.has-cover{grid-template-columns:1fr;gap:14px}
+  .pub-cover{width:128px}
+  .pub-grid{grid-template-columns:1fr}
+}
 .pub-split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:#fff}
 .pub-col{padding:32px 30px 34px}
 .pub-col + .pub-col{border-left:1px solid var(--line);background:var(--soft-2)}
@@ -423,7 +431,7 @@ html[lang="en"] .res-card > .en{display:none}
 .arc-note{margin-top:18px}
 
 /* ---------- insights ---------- */
-.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .ins-card{border:1px solid var(--line);background:#fff;padding:26px 26px 24px;display:flex;flex-direction:column;min-height:100%}
 .ins-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
 .ins-type{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -944,7 +952,7 @@ h2,h3,.hero h1{letter-spacing:-.02em}
           <div class="proj-code">HYF-2027-01</div>
           <div class="proj-title">
             <strong data-ko="부산 외국인 유학생 정주·취업 실태와 정책 수요" data-en="International Students in Busan: Settlement, Employment and Policy Demand">부산 외국인 유학생 정주·취업 실태와 정책 수요</strong>
-            <span data-ko="설문·심층 인터뷰 기반 조사 연구 · 연간 리포트의 기초" data-en="Survey and in-depth interview study · foundation for the annual report">설문·심층 인터뷰 기반 조사 연구 · 연간 리포트의 기초</span>
+            <span data-ko="설문·심층 인터뷰 기반 조사 연구" data-en="Survey and in-depth interview study">설문·심층 인터뷰 기반 조사 연구</span>
           </div>
           <div class="proj-field"><b data-ko="연구분야" data-en="Area">연구분야</b><span data-ko="TRACK 01 미래도시·도시전략" data-en="TRACK 01 Urban strategy">TRACK 01 미래도시·도시전략</span></div>
           <div class="status plan" data-ko="기획" data-en="Planned">기획</div>
@@ -1082,7 +1090,7 @@ h2,h3,.hero h1{letter-spacing:-.02em}
           <h3 data-ko="전문서적 및 출판물" data-en="Books &amp; Publications">전문서적 및 출판물</h3>
           <span class="pub-block-note" data-ko="[개인 연구] · ISBN 기준" data-en="[Personal research] · by ISBN">[개인 연구] · ISBN 기준</span>
         </div>
-        <div class="pub-list pub-grid" id="booksList"></div>
+        <div class="pub-list" id="booksList"></div>
       </div>
 
       <p class="pub-note">
@@ -1105,15 +1113,6 @@ h2,h3,.hero h1{letter-spacing:-.02em}
       </div>
 
       <div class="ins-grid">
-        <article class="ins-card">
-          <div class="ins-top">
-            <span class="ins-type" data-ko="연간 리포트" data-en="Annual report">연간 리포트</span>
-            <span class="status prep" data-ko="준비 중" data-en="In preparation">준비 중</span>
-          </div>
-          <h3 data-ko="《부산 외국인 유학생 리포트》" data-en="Busan International Student Report">《부산 외국인 유학생 리포트》</h3>
-          <p data-ko="부산 지역 외국인 유학생의 정주·취업 실태를 설문과 인터뷰로 기록하고, 매년 정책 제언을 갱신하는 리포트입니다. 2027년 첫 발간을 목표로 준비하고 있습니다." data-en="An annual report recording the settlement and employment conditions of international students in Busan through surveys and interviews, with policy recommendations updated each year. The first edition is planned for 2027.">부산 지역 외국인 유학생의 정주·취업 실태를 설문과 인터뷰로 기록하고, 매년 정책 제언을 갱신하는 리포트입니다. 2027년 첫 발간을 목표로 준비하고 있습니다.</p>
-          <div class="ins-foot"><span data-ko="발간 예정" data-en="Forthcoming">발간 예정</span><span class="soon" data-ko="일정 미정" data-en="Schedule TBD">일정 미정</span></div>
-        </article>
 
         <article class="ins-card">
           <div class="ins-top">
@@ -1460,12 +1459,18 @@ h2,h3,.hero h1{letter-spacing:-.02em}
         if (it.doi) links += '<a href="' + arcEsc(it.doi.indexOf('http') === 0 ? it.doi : 'https://doi.org/' + it.doi) + '" target="_blank" rel="noopener">DOI</a>';
         if (it.link) links += '<a href="' + arcEsc(it.link) + '" target="_blank" rel="noopener">' + (lang === 'en' ? 'Official link' : '공식 링크') + '</a>';
         if (it.pdf) links += '<a href="' + arcEsc(it.pdf) + '" target="_blank" rel="noopener">PDF</a>';
-        return '<article class="pub-item" data-year="' + arcEsc(year) + '" data-area="' + arcEsc(it.area || '') + '" data-own="' + arcEsc(ownKey) + '" data-search="' + arcEsc(hay) + '">' +
+        var cover = it.cover ? '<figure class="pub-cover"><picture>' +
+            (it.cover_webp ? '<source srcset="' + arcEsc(it.cover_webp) + '" type="image/webp">' : '') +
+            '<img src="' + arcEsc(it.cover) + '" alt="' + arcEsc(title) + '" loading="lazy" decoding="async"></picture></figure>' : '';
+        return '<article class="pub-item' + (it.cover ? ' has-cover' : '') + '" data-year="' + arcEsc(year) + '" data-area="' + arcEsc(it.area || '') + '" data-own="' + arcEsc(ownKey) + '" data-search="' + arcEsc(hay) + '">' +
+          cover +
+          '<div class="pub-body">' +
           '<p class="pub-kind">' + arcEsc(kind) + (own ? '<span class="own ' + ownCls + '">' + arcEsc(own) + '</span>' : '') + '</p>' +
           '<h4>' + arcEsc(title) + '</h4>' +
           (meta ? '<p class="pub-meta">' + arcEsc(meta) + '</p>' : '') +
           (abs ? '<p class="pub-abs">' + arcEsc(abs) + '</p>' : '') +
           (links ? '<p class="pub-links">' + links + '</p>' : '') +
+          '</div>' +
           '</article>';
       }).join('');
     });
