@@ -1,5 +1,5 @@
 # ───────────────────────────────────────────────────────────────
-# lab.hyedo.com — 글로벌미래도시전략연구소 (IFUS) · ㈜혜도씨앤씨
+# lab.hyedo.com — 미래도시연구소 (FUI · Future Urban Institute) · ㈜혜도씨앤씨
 # 검색엔진(구글·네이버·다음·빙)은 환영합니다.
 # AI 학습·데이터셋 수집 크롤러는 허용하지 않습니다.
 # Search engines are welcome. AI training / dataset crawlers are not.
